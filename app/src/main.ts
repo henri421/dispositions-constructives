@@ -31,6 +31,7 @@ import { champsDepuisModele, donneesAncrage, donneesRecouvrement, modeleDepuisCh
 import { coefsDeLAnnexe, profilDeCalcul } from './annexe';
 import { croquisAncrage, croquisRecouvrement } from './croquis';
 import { noteDuCalcul } from './note';
+import { classeurDuCalcul, fichierExcel, TYPE_XLSX } from './excel';
 import {
   avertissementsHtml,
   blocEntrees,
@@ -236,6 +237,19 @@ document.addEventListener('click', (ev) => {
       return;
     }
     telecharger(`${base}.svg`, svgAutonome(e.croquis, STYLES_TRACE), 'image/svg+xml;charset=utf-8');
+  } else if (action === 'exporter-excel') {
+    if (e.resultat === null) {
+      montrer(zones.erreur, textes().messages.aucunClasseur);
+      return;
+    }
+    const classeur = classeurDuCalcul(e.modele, e.resultat, e.profil, {
+      titre: exige<HTMLElement>('header h1').textContent ?? 'dispositions-constructives',
+      projet: champProjet.value,
+      element: champElement.value,
+      date: new Date().toISOString().slice(0, 10),
+    });
+    const f = fichierExcel(classeur, base);
+    telecharger(f.nom, f.octets, TYPE_XLSX);
   } else if (action === 'exporter-resultats') {
     telecharger(`${base}.csv`, resultatsEnCsv(blocsEnTexte([blocEntrees(e.modele), ...e.lignes])), 'text/csv;charset=utf-8');
   } else if (action === 'exporter-note' || action === 'exporter-note-pdf') {

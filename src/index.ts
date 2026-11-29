@@ -27,4 +27,5 @@ export {
   type VerificationCadre,
   type VerificationMandrin,
 } from './ancrage/cadres-et-mandrins';
+export { classeurAncrage, classeurRecouvrement } from './formules';
 export { tableauParDiametre, DIAMETRES_COURANTS, type LigneSynthese } from './domaines/synthese';
