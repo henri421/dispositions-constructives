@@ -38,32 +38,32 @@
         <form id="formulaire" autocomplete="off">
           <fieldset>
             <legend>Object</legend>
-            <label><span>Calculation</span>
+            <label><span data-aide="mode">Calculation</span>
               <select data-champ="mode">
                 <option value="ancrage">anchorage (8.4)</option>
                 <option value="recouvrement">lap (8.7)</option>
               </select>
             </label>
-            <label><span>Action</span>
+            <label><span data-aide="sollicitation">Action</span>
               <select data-champ="sollicitation">
                 <option value="traction">tension</option>
                 <option value="compression">compression</option>
               </select>
             </label>
-            <label><span>Available length (mm), optional</span><input type="text" inputmode="decimal" data-champ="disponible" placeholder="finding only" /></label>
+            <label><span data-aide="disponible">Available length (mm), optional</span><input type="text" inputmode="decimal" data-champ="disponible" placeholder="finding only" /></label>
           </fieldset>
 
           <fieldset>
             <legend>Bar and materials</legend>
-            <label><span>&phi; (mm)</span><input type="text" inputmode="decimal" data-champ="phi" /></label>
-            <label class="case"><input type="checkbox" data-champ="paquet" /><span>bundle of bars (8.9)</span></label>
+            <label><span data-aide="phi">&phi; (mm)</span><input type="text" inputmode="decimal" data-champ="phi" /></label>
+            <label class="case"><input type="checkbox" data-champ="paquet" /><span data-aide="paquet">bundle of bars (8.9)</span></label>
             <div class="groupe" data-groupe="paquet">
-              <label><span>n<sub>b</sub> (-)</span><input type="text" inputmode="decimal" data-champ="nb" /></label>
-              <label class="case"><input type="checkbox" data-champ="verticales" /><span>vertical bars in compression</span></label>
+              <label><span data-aide="nb">n<sub>b</sub> (-)</span><input type="text" inputmode="decimal" data-champ="nb" /></label>
+              <label class="case"><input type="checkbox" data-champ="verticales" /><span data-aide="verticales">vertical bars in compression</span></label>
             </div>
-            <label><span>f<sub>ck</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="fck" /></label>
-            <label><span>f<sub>yk</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="fyk" /></label>
-            <label><span>&sigma;<sub>sd</sub> at the origin</span>
+            <label><span data-aide="fck">f<sub>ck</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="fck" /></label>
+            <label><span data-aide="fyk">f<sub>yk</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="fyk" /></label>
+            <label><span data-aide="sig_mode">&sigma;<sub>sd</sub> at the origin</span>
               <select data-champ="sig_mode">
                 <option value="f_yd">fyd (conservative)</option>
                 <option value="saisie">entered</option>
@@ -71,24 +71,24 @@
               </select>
             </label>
             <div class="groupe" data-groupe="sig-saisie">
-              <label><span>&sigma;<sub>sd</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="sigma" /></label>
+              <label><span data-aide="sigma">&sigma;<sub>sd</sub> (MPa)</span><input type="text" inputmode="decimal" data-champ="sigma" /></label>
             </div>
             <div class="groupe" data-groupe="sig-reduite">
-              <label><span>A<sub>s,req</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="as_req" /></label>
-              <label><span>A<sub>s,prov</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="as_prov" /></label>
+              <label><span data-aide="as_req">A<sub>s,req</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="as_req" /></label>
+              <label><span data-aide="as_prov">A<sub>s,prov</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="as_prov" /></label>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>Bond (Figure 8.2)</legend>
-            <label><span>Conditions</span>
+            <label><span data-aide="adh_mode">Conditions</span>
               <select data-champ="adh_mode">
                 <option value="declarees">declared</option>
                 <option value="geometrie">derived from the casting position</option>
               </select>
             </label>
             <div class="groupe" data-groupe="adh-declarees">
-              <label><span>Bond conditions</span>
+              <label><span data-aide="conditions">Bond conditions</span>
                 <select data-champ="conditions">
                   <option value="mauvaises">poor (η₁ = 0.7)</option>
                   <option value="bonnes">good (η₁ = 1)</option>
@@ -96,38 +96,38 @@
               </label>
             </div>
             <div class="groupe" data-groupe="adh-geometrie">
-              <label><span>Inclination of the bar (&deg;)</span><input type="text" inputmode="decimal" data-champ="inclinaison" /></label>
-              <label><span>Cast height h (mm)</span><input type="text" inputmode="decimal" data-champ="h_element" /></label>
-              <label><span>Distance from the bar to the bottom (mm)</span><input type="text" inputmode="decimal" data-champ="z_fond" /></label>
+              <label><span data-aide="inclinaison">Inclination of the bar (&deg;)</span><input type="text" inputmode="decimal" data-champ="inclinaison" /></label>
+              <label><span data-aide="h_element">Cast height h (mm)</span><input type="text" inputmode="decimal" data-champ="h_element" /></label>
+              <label><span data-aide="z_fond">Distance from the bar to the bottom (mm)</span><input type="text" inputmode="decimal" data-champ="z_fond" /></label>
             </div>
           </fieldset>
 
           <fieldset>
             <legend>National Annex and factors</legend>
-            <label><span>National Annex</span><select data-champ="annexe"></select></label>
-            <label><span>&gamma;<sub>C</sub> (Table 2.1N)</span><input type="text" inputmode="decimal" data-champ="coef_gamma_C" /></label>
-            <label><span>&gamma;<sub>S</sub> (Table 2.1N)</span><input type="text" inputmode="decimal" data-champ="coef_gamma_S" /></label>
-            <label><span>&alpha;<sub>cc</sub> (§3.1.6(1)P)</span><input type="text" inputmode="decimal" data-champ="coef_alpha_cc" /></label>
-            <label><span>&alpha;<sub>ct</sub> (§3.1.6(2)P)</span><input type="text" inputmode="decimal" data-champ="coef_alpha_ct" /></label>
-            <label><span>&phi;<sub>m</sub> / &phi;, &phi; &le; threshold (Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_petits" /></label>
-            <label><span>&phi;<sub>m</sub> / &phi;, &phi; &gt; threshold (Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_grands" /></label>
-            <label><span>diameter threshold (mm, Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_seuil" /></label>
+            <label><span data-aide="annexe">National Annex</span><select data-champ="annexe"></select></label>
+            <label><span data-aide="coef_gamma_C">&gamma;<sub>C</sub> (Table 2.1N)</span><input type="text" inputmode="decimal" data-champ="coef_gamma_C" /></label>
+            <label><span data-aide="coef_gamma_S">&gamma;<sub>S</sub> (Table 2.1N)</span><input type="text" inputmode="decimal" data-champ="coef_gamma_S" /></label>
+            <label><span data-aide="coef_alpha_cc">&alpha;<sub>cc</sub> (§3.1.6(1)P)</span><input type="text" inputmode="decimal" data-champ="coef_alpha_cc" /></label>
+            <label><span data-aide="coef_alpha_ct">&alpha;<sub>ct</sub> (§3.1.6(2)P)</span><input type="text" inputmode="decimal" data-champ="coef_alpha_ct" /></label>
+            <label><span data-aide="coef_mandrin_petits">&phi;<sub>m</sub> / &phi;, &phi; &le; threshold (Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_petits" /></label>
+            <label><span data-aide="coef_mandrin_grands">&phi;<sub>m</sub> / &phi;, &phi; &gt; threshold (Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_grands" /></label>
+            <label><span data-aide="coef_mandrin_seuil">diameter threshold (mm, Table 8.1N)</span><input type="text" inputmode="decimal" data-champ="coef_mandrin_seuil" /></label>
           </fieldset>
 
           <fieldset>
             <legend>Bar end and cover (Figure 8.3)</legend>
-            <label><span>Shape</span>
+            <label><span data-aide="forme">Shape</span>
               <select data-champ="forme">
                 <option value="droite">straight</option>
                 <option value="coude-ou-crochet">bend or hook</option>
                 <option value="boucle">loop</option>
               </select>
             </label>
-            <label><span>a, clear spacing between bars (mm)</span><input type="text" inputmode="decimal" data-champ="a" /></label>
-            <label><span>c<sub>1</sub>, side cover (mm)</span><input type="text" inputmode="decimal" data-champ="c1" /></label>
-            <label><span>c, bottom cover (mm)</span><input type="text" inputmode="decimal" data-champ="c" /></label>
+            <label><span data-aide="a">a, clear spacing between bars (mm)</span><input type="text" inputmode="decimal" data-champ="a" /></label>
+            <label><span data-aide="c1">c<sub>1</sub>, side cover (mm)</span><input type="text" inputmode="decimal" data-champ="c1" /></label>
+            <label><span data-aide="c">c, bottom cover (mm)</span><input type="text" inputmode="decimal" data-champ="c" /></label>
             <div class="groupe" data-groupe="methode">
-              <label><span>Method</span>
+              <label><span data-aide="methode">Method</span>
                 <select data-champ="methode">
                   <option value="generale">general 8.4.4(1)</option>
                   <option value="simplifiee">simplified equivalent length 8.4.4(2)</option>
@@ -138,16 +138,16 @@
 
           <fieldset>
             <legend>Confinement</legend>
-            <label class="case"><input type="checkbox" data-champ="confinement" /><span>non-welded transverse reinforcement</span></label>
+            <label class="case"><input type="checkbox" data-champ="confinement" /><span data-aide="confinement">non-welded transverse reinforcement</span></label>
             <div class="groupe" data-groupe="confinement">
-              <label><span>Member</span>
+              <label><span data-aide="type_element">Member</span>
                 <select data-champ="type_element">
                   <option value="poutre">beam (Aₛₜ,min = 0.25 Aₛ)</option>
                   <option value="dalle">slab (Aₛₜ,min = 0)</option>
                 </select>
               </label>
-              <label><span>&Sigma;A<sub>st</sub> along l<sub>bd</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="somme_ast" /></label>
-              <label><span>Position (Figure 8.4)</span>
+              <label><span data-aide="somme_ast">&Sigma;A<sub>st</sub> along l<sub>bd</sub> (mm&sup2;)</span><input type="text" inputmode="decimal" data-champ="somme_ast" /></label>
+              <label><span data-aide="position">Position (Figure 8.4)</span>
                 <select data-champ="position">
                   <option value="angle">bar in the corner (K = 0.1)</option>
                   <option value="courant">along a leg (K = 0.05)</option>
@@ -155,27 +155,27 @@
                 </select>
               </label>
             </div>
-            <label class="case"><input type="checkbox" data-champ="soudees" /><span>welded transverse bars (Figure 8.1 e)</span></label>
-            <label><span>Transverse pressure p (MPa)</span><input type="text" inputmode="decimal" data-champ="p" /></label>
+            <label class="case"><input type="checkbox" data-champ="soudees" /><span data-aide="soudees">welded transverse bars (Figure 8.1 e)</span></label>
+            <label><span data-aide="p">Transverse pressure p (MPa)</span><input type="text" inputmode="decimal" data-champ="p" /></label>
           </fieldset>
 
           <fieldset class="groupe" data-groupe="recouvrement">
             <legend>Lap</legend>
-            <label><span>&rho;<sub>1</sub>, lapped bars in the section (%)</span><input type="text" inputmode="decimal" data-champ="rho1" /></label>
-            <label><span>Clear distance between laps (mm)</span><input type="text" inputmode="decimal" data-champ="a_rec" /></label>
+            <label><span data-aide="rho1">&rho;<sub>1</sub>, lapped bars in the section (%)</span><input type="text" inputmode="decimal" data-champ="rho1" /></label>
+            <label><span data-aide="a_rec">Clear distance between laps (mm)</span><input type="text" inputmode="decimal" data-champ="a_rec" /></label>
           </fieldset>
 
           <fieldset>
             <legend>Mandrel and links</legend>
-            <label><span>Mandrel of the bar &phi;<sub>m</sub> (mm), optional</span><input type="text" inputmode="decimal" data-champ="phi_m" placeholder="finding only" /></label>
-            <label><span>&phi; of the link (mm)</span><input type="text" inputmode="decimal" data-champ="phi_cadre" /></label>
-            <label><span>Anchorage of the link</span>
+            <label><span data-aide="phi_m">Mandrel of the bar &phi;<sub>m</sub> (mm), optional</span><input type="text" inputmode="decimal" data-champ="phi_m" placeholder="finding only" /></label>
+            <label><span data-aide="phi_cadre">&phi; of the link (mm)</span><input type="text" inputmode="decimal" data-champ="phi_cadre" /></label>
+            <label><span data-aide="type_cadre">Anchorage of the link</span>
               <select data-champ="type_cadre">
                 <option value="crochet">hook &ge; 135&deg;</option>
                 <option value="coude">bend 90&deg; to 135&deg;</option>
               </select>
             </label>
-            <label><span>Straight tail (mm), optional</span><input type="text" inputmode="decimal" data-champ="retour" placeholder="finding only" /></label>
+            <label><span data-aide="retour">Straight tail (mm), optional</span><input type="text" inputmode="decimal" data-champ="retour" placeholder="finding only" /></label>
           </fieldset>
           <p data-role="erreur-saisie" class="erreur" role="alert" hidden></p>
         </form>
